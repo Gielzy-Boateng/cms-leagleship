@@ -28,6 +28,7 @@ class EventFactory extends Factory
             'slug' => Str::slug($title).'-'.fake()->unique()->numberBetween(1, 99999),
             'description' => fake()->paragraph(),
             'location' => fake()->city(),
+            'link' => fake()->optional()->url(),
             'starts_at' => Carbon::instance($startsAt),
             'ends_at' => Carbon::instance($startsAt)->addHours(3),
             'status' => PublicationStatus::Draft,

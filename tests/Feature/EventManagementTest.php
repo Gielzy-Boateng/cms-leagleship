@@ -18,6 +18,7 @@ test('admin can create an event from the dashboard', function () {
         ->set('title', 'Town Hall')
         ->set('description', 'Quarterly town hall meeting')
         ->set('location', 'Main Hall')
+        ->set('link', 'https://example.com/register/town-hall')
         ->set('startsAt', now()->addWeeks(2)->format('Y-m-d\TH:i'))
         ->set('status', PublicationStatus::Published->value)
         ->call('save')
@@ -27,7 +28,11 @@ test('admin can create an event from the dashboard', function () {
     $event = Event::firstWhere('title', 'Town Hall');
 
     expect($event->slug)->toBe('town-hall')
+        ->and($event->link)->toBe('https://example.com/register/town-hall')
         ->and($event->status)->toBe(PublicationStatus::Published);
+
+    $this->getJson('/api/events')
+        ->assertJsonPath('data.0.link', 'https://example.com/register/town-hall');
 });
 
 test('event creation requires a title', function () {

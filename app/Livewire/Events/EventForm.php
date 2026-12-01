@@ -42,6 +42,9 @@ class EventForm extends Component
     #[Validate(['nullable', 'string'])]
     public string $description = '';
 
+    #[Validate(['nullable', 'string', 'max:255', 'url'])]
+    public string $link = '';
+
     #[Validate(['nullable', 'date'])]
     public string $startsAt = '';
 
@@ -60,6 +63,7 @@ class EventForm extends Component
             $this->slug = $event->slug;
             $this->location = $event->location ?? '';
             $this->description = $event->description ?? '';
+            $this->link = $event->link ?? '';
             $this->startsAt = $event->starts_at?->format('Y-m-d\TH:i') ?? '';
             $this->endsAt = $event->ends_at?->format('Y-m-d\TH:i') ?? '';
             $this->status = $event->status->value;
@@ -82,6 +86,7 @@ class EventForm extends Component
             'title' => $this->title,
             'location' => $this->location ?: null,
             'description' => $this->description ?: null,
+            'link' => $this->link ?: null,
             'starts_at' => $this->startsAt ? Carbon::parse($this->startsAt) : null,
             'ends_at' => $this->endsAt ? Carbon::parse($this->endsAt) : null,
             'status' => PublicationStatus::from($this->status),

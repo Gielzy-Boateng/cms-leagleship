@@ -59,6 +59,13 @@
         </div>
 
         <div class="sm:col-span-2">
+            <label for="link" class="mb-1.5 block text-sm font-medium text-gray-700">Registration / application link <span class="font-normal text-gray-400">(optional)</span></label>
+            <input id="link" type="url" wire:model="link" placeholder="https://…"
+                   class="w-full rounded-lg border border-yellow-200 bg-yellow-50 px-3.5 py-2.5 text-sm text-navy-800 placeholder:text-gray-400 focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-gold-500" />
+            @error('link') <span class="mt-1 block text-sm text-red-600">{{ $message }}</span> @enderror
+        </div>
+
+        <div class="sm:col-span-2">
             <span class="mb-1.5 block text-sm font-medium text-gray-700">Cover image</span>
             @if ($imageUpload?->isPreviewable())
                 <div class="relative w-full max-w-md">

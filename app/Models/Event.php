@@ -20,13 +20,14 @@ use Illuminate\Support\Str;
  * @property string|null $description
  * @property string|null $image
  * @property string|null $location
+ * @property string|null $link
  * @property Carbon|null $starts_at
  * @property Carbon|null $ends_at
  * @property PublicationStatus $status
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['title', 'slug', 'description', 'image', 'location', 'starts_at', 'ends_at', 'status'])]
+#[Fillable(['title', 'slug', 'description', 'image', 'location', 'link', 'starts_at', 'ends_at', 'status'])]
 class Event extends Model
 {
     /** @use HasFactory<EventFactory> */
@@ -105,6 +106,7 @@ class Event extends Model
             'description' => $this->description,
             'image' => $this->imageUrl(),
             'location' => $this->location,
+            'link' => $this->link,
             'starts_at' => $this->starts_at?->toIso8601String(),
             'ends_at' => $this->ends_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),

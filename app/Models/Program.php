@@ -20,6 +20,7 @@ use Illuminate\Support\Str;
  * @property string|null $description
  * @property list<string>|null $tags
  * @property Carbon|null $starts_at
+ * @property Carbon|null $ends_at
  * @property string|null $image
  * @property string|null $link
  * @property PublicationStatus $status
@@ -27,7 +28,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['title', 'slug', 'description', 'tags', 'starts_at', 'image', 'link', 'status', 'is_featured'])]
+#[Fillable(['title', 'slug', 'description', 'tags', 'starts_at', 'ends_at', 'image', 'link', 'status', 'is_featured'])]
 class Program extends Model
 {
     /** @use HasFactory<ProgramFactory> */
@@ -38,6 +39,7 @@ class Program extends Model
         return [
             'tags' => 'array',
             'starts_at' => 'date',
+            'ends_at' => 'date',
             'status' => PublicationStatus::class,
             'is_featured' => 'boolean',
         ];
@@ -116,6 +118,7 @@ class Program extends Model
             'description' => $this->description,
             'tags' => $this->tags ?? [],
             'starts_at' => $this->starts_at?->toDateString(),
+            'ends_at' => $this->ends_at?->toDateString(),
             'image' => $this->imageUrl(),
             'link' => $this->link,
             'is_featured' => $this->is_featured,

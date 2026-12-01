@@ -133,6 +133,7 @@ test('admin can set a date and cover image on a program', function () {
     Livewire::test(ProgramForm::class)
         ->set('title', 'Cohort One')
         ->set('startsAt', '2026-01-09')
+        ->set('endsAt', '2026-03-15')
         ->set('imageUpload', TemporaryUploadedFile::fake()->image('cohort.png'))
         ->set('status', PublicationStatus::Published->value)
         ->call('save')
@@ -141,11 +142,22 @@ test('admin can set a date and cover image on a program', function () {
     $program = Program::firstWhere('title', 'Cohort One');
 
     expect($program->starts_at->toDateString())->toBe('2026-01-09')
+        ->and($program->ends_at->toDateString())->toBe('2026-03-15')
         ->and(Storage::disk('public')->exists($program->image))->toBeTrue();
 
     $this->getJson('/api/programs')
         ->assertJsonPath('data.0.starts_at', '2026-01-09')
+        ->assertJsonPath('data.0.ends_at', '2026-03-15')
         ->assertJsonPath('data.0.image', Storage::disk('public')->url($program->image));
+});
+
+test('program end date must be on or after the start date', function () {
+    Livewire::test(ProgramForm::class)
+        ->set('title', 'Bad Range')
+        ->set('startsAt', '2026-03-15')
+        ->set('endsAt', '2026-01-09')
+        ->call('save')
+        ->assertHasErrors(['endsAt']);
 });
 
 test('admin can toggle and delete a program', function () {

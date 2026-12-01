@@ -73,10 +73,17 @@
         </div>
 
         <div>
-            <label for="starts_at" class="mb-1.5 block text-sm font-medium text-gray-700">Date</label>
+            <label for="starts_at" class="mb-1.5 block text-sm font-medium text-gray-700">Start date</label>
             <input id="starts_at" type="date" wire:model="startsAt"
                    class="w-full rounded-lg border border-yellow-200 bg-yellow-50 px-3.5 py-2.5 text-sm text-navy-800 placeholder:text-gray-400 focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-gold-500" />
             @error('startsAt') <span class="mt-1 block text-sm text-red-600">{{ $message }}</span> @enderror
+        </div>
+
+        <div>
+            <label for="ends_at" class="mb-1.5 block text-sm font-medium text-gray-700">End date <span class="font-normal text-gray-400">(optional)</span></label>
+            <input id="ends_at" type="date" wire:model="endsAt"
+                   class="w-full rounded-lg border border-yellow-200 bg-yellow-50 px-3.5 py-2.5 text-sm text-navy-800 placeholder:text-gray-400 focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-gold-500" />
+            @error('endsAt') <span class="mt-1 block text-sm text-red-600">{{ $message }}</span> @enderror
         </div>
 
         <div>

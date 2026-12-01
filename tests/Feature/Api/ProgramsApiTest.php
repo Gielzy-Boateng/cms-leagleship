@@ -12,7 +12,7 @@ test('programs api returns only published programs', function () {
         ->assertJsonPath('data.0.title', 'Public Program')
         ->assertJsonStructure([
             'data' => [
-                '*' => ['id', 'title', 'slug', 'description', 'tags', 'starts_at', 'image', 'link', 'is_featured', 'created_at'],
+                '*' => ['id', 'title', 'slug', 'description', 'tags', 'starts_at', 'ends_at', 'image', 'link', 'is_featured', 'created_at'],
             ],
         ]);
 });

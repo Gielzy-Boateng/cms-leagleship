@@ -15,7 +15,7 @@ test('events api returns only published events', function () {
         ->assertJsonPath('data.0.slug', 'public-event')
         ->assertJsonStructure([
             'data' => [
-                '*' => ['id', 'title', 'slug', 'description', 'image', 'location', 'starts_at', 'ends_at', 'created_at'],
+                '*' => ['id', 'title', 'slug', 'description', 'image', 'location', 'link', 'starts_at', 'ends_at', 'created_at'],
             ],
         ]);
 });

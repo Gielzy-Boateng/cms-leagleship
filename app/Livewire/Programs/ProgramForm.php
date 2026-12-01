@@ -30,8 +30,11 @@ class ProgramForm extends Component
     #[Validate(['nullable', 'boolean'])]
     public bool $removeImage = false;
 
-    #[Validate(['nullable', 'date'])]
+    #[Validate(['nullable', 'date', 'required_with:endsAt'])]
     public string $startsAt = '';
+
+    #[Validate(['nullable', 'date', 'after_or_equal:startsAt'])]
+    public string $endsAt = '';
 
     #[Validate(['required', 'string', 'max:255'])]
     public string $title = '';
@@ -65,6 +68,7 @@ class ProgramForm extends Component
             $this->description = $program->description ?? '';
             $this->tags = $program->tags ?? [];
             $this->startsAt = $program->starts_at?->format('Y-m-d') ?? '';
+            $this->endsAt = $program->ends_at?->format('Y-m-d') ?? '';
             $this->link = $program->link ?? '';
             $this->status = $program->status->value;
             $this->isFeatured = $program->is_featured;
@@ -117,7 +121,8 @@ class ProgramForm extends Component
             'description' => ['nullable', 'string'],
             'tags' => ['array', 'max:20'],
             'tags.*' => ['string', 'max:40'],
-            'startsAt' => ['nullable', 'date'],
+            'startsAt' => ['nullable', 'date', 'required_with:endsAt'],
+            'endsAt' => ['nullable', 'date', 'after_or_equal:startsAt'],
             'link' => ['nullable', 'string', 'max:255', 'url'],
             'status' => ['required', 'string'],
             'isFeatured' => ['boolean'],
@@ -145,6 +150,7 @@ class ProgramForm extends Component
             'description' => $this->description ?: null,
             'tags' => $tags === [] ? null : $tags,
             'starts_at' => $this->startsAt ? Carbon::parse($this->startsAt)->startOfDay() : null,
+            'ends_at' => $this->endsAt ? Carbon::parse($this->endsAt)->startOfDay() : null,
             'link' => $this->link ?: null,
             'status' => PublicationStatus::from($this->status),
             'is_featured' => $this->isFeatured,
